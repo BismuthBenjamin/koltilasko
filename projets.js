@@ -1,24 +1,24 @@
 /*
-  CONTENU DU SITE : c'est le seul fichier à modifier pour ajouter un lot.
+  SITE CONTENT: this is the only file to edit when adding a set.
 
-  Pour ajouter un lot d'animations :
-  1. Crée un dossier lots/<id-du-lot>/ avec tes vidéos (MP4) et images (JPG/PNG).
-  2. Copie le bloc du petit chat ci-dessous dans LOTS, change l'id, les textes et les fichiers.
-  3. Les champs « etapes », « texture » et « notes » sont facultatifs : supprime-les si tu n'en as pas.
+  To add a set of animations:
+  1. Create a folder lots/<set-id>/ with your videos (MP4) and images (JPG/PNG).
+  2. Copy the kitten block below into LOTS, then change the id, the texts and the files.
+  3. The "etapes", "texture" and "notes" fields are optional: delete them if you don't need them.
 
-  L'id du lot sert aussi d'adresse : index.html#petit-chat ouvre directement le lot.
-  Utilise seulement des lettres minuscules, des chiffres et des tirets.
+  The set id is also its address: index.html#petit-chat opens that set directly.
+  Use only lowercase letters, digits and hyphens.
 */
 
 window.SITE = {
   nom: "Koltilasko",
   fond: "fond_koltilasko.jpg",
-  accroche: "Modèles et animations en cubes pour Minecraft : créatures, compagnons et attaques, prêts pour le jeu.",
+  accroche: "Blocky models and animations for Minecraft: creatures, pets and attacks, ready for the game.",
   apropos: [
-    "J'anime des créatures et des personnages en cubes dans Blockbench, au format Bedrock et pour les mods Java.",
-    "Je travaille les poses clés, l'anticipation et le timing, et je cale les particules sur l'action."
+    "I animate blocky creatures and characters in Blockbench, in Bedrock format and for Java mods.",
+    "I work on key poses, anticipation and timing, and I sync the particles with the action."
   ],
-  outils: ["Blockbench", "Format Bedrock", "Molang", "Particules Bedrock", "Cobblemon"],
+  outils: ["Blockbench", "Bedrock format", "GeckoLib", "Molang", "Bedrock particles", "Cobblemon"],
   contact: [
     { label: "Fiverr", valeur: "fiverr.com/koltilasko", lien: "https://www.fiverr.com/koltilasko/model-and-animate-your-custom-minecraft-mob-in-blockbench" }
   ]
@@ -27,131 +27,132 @@ window.SITE = {
 window.LOTS = [
   {
     id: "dragon",
-    titre: "Dragon rouge",
-    resume: "Un grand dragon rouge en cubes, prêt pour un mod Java (GeckoLib) : il marche, court, décolle, vole, plane, mord, balaie de la queue, crache du feu et s'endort. 20 animations, avec ses effets de particules.",
+    titre: "Red dragon",
+    resume: "A large blocky red dragon, ready for a Java mod (GeckoLib): it walks, runs, takes off, flies, glides, bites, sweeps its tail, breathes fire and falls asleep. 20 animations, with their particle effects.",
     dossier: "lots/dragon/",
     couverture: { video: "v/breath.mp4", image: "img/p_breath.jpg" },
-    vitrine: { video: "v/fly.mp4", image: "img/p_fly.jpg", legende: "Vol battu" },
-    tags: ["Créature", "GeckoLib", "Vol", "Particules"],
-    chiffres: [["75", "os"], ["439", "cubes"], ["20", "animations"], ["4", "particules"]],
+    vitrine: { video: "v/fly.mp4", image: "img/p_fly.jpg", legende: "Flapping flight" },
+    tags: ["Creature", "GeckoLib", "Flight", "Particles"],
+    chiffres: [["75", "bones"], ["439", "cubes"], ["20", "animations"], ["4", "particles"]],
     animations: [
-      { f: "breath",       nom: "Souffle de feu",      duree: "3,2 s", mode: "une fois",      fx: "feu, fumée",       texte: "Se redresse, inspire, puis crache un jet de flammes avant de refermer la gueule." },
-      { f: "fly",          nom: "Vol",                 duree: "3,4 s", mode: "boucle",        texte: "Grands battements d'ailes, le corps monte et descend au rythme des ailes." },
-      { f: "roar",         nom: "Rugissement",         duree: "2,6 s", mode: "une fois",      fx: "fumée",            texte: "Ouvre les ailes, lève la tête et rugit, la gueule grande ouverte." },
-      { f: "idle",         nom: "Repos",               duree: "8 s",   mode: "boucle",        fx: "fumée",            texte: "Respiration lente, la queue ondule, deux petites fumées par les naseaux." },
-      { f: "walk",         nom: "Marche",              duree: "2,4 s", mode: "boucle",        texte: "Marche à quatre pattes, lourde, la tête qui compense chaque pas." },
-      { f: "run",          nom: "Course",              duree: "0,8 s", mode: "boucle",        texte: "Galop rapide, ailes plaquées contre le corps." },
-      { f: "takeoff",      nom: "Décollage",           duree: "2,4 s", mode: "une fois",      fx: "poussière",        texte: "Se ramasse, déploie les ailes et s'arrache du sol." },
-      { f: "hover",        nom: "Vol sur place",       duree: "2,4 s", mode: "boucle",        texte: "Reste en l'air sans avancer, battements plus courts." },
-      { f: "glide",        nom: "Vol plané",           duree: "4 s",   mode: "boucle",        texte: "Ailes tendues, il plane et s'incline doucement." },
-      { f: "land",         nom: "Atterrissage",        duree: "2 s",   mode: "une fois",      fx: "poussière",        texte: "Freine avec les ailes, touche le sol et amortit." },
-      { f: "bite",         nom: "Morsure",             duree: "1,3 s", mode: "une fois",      texte: "Recule la tête, puis mord en avant d'un coup sec." },
-      { f: "tail_swipe",   nom: "Coup de queue",       duree: "1,6 s", mode: "une fois",      texte: "Pivote et balaie le sol avec la queue." },
-      { f: "fly_bite",     nom: "Morsure en vol",      duree: "1,7 s", mode: "une fois",      texte: "En plein vol, plonge vers sa cible et mord." },
-      { f: "idle_sniff",   nom: "Renifler",            duree: "4 s",   mode: "une fois",      fx: "fumée",            texte: "Baisse la tête, renifle le sol et s'ébroue." },
-      { f: "idle_stretch", nom: "Étirement",           duree: "2,6 s", mode: "une fois",      texte: "S'étire et bâille, les ailes grandes ouvertes." },
-      { f: "turn_left",    nom: "Tourner à gauche",    duree: "2 s",   mode: "boucle",        texte: "Virage serré sur place, vers la gauche." },
-      { f: "turn_right",   nom: "Tourner à droite",    duree: "2 s",   mode: "boucle",        texte: "Virage serré sur place, vers la droite." },
-      { f: "hurt",         nom: "Touché",              duree: "0,7 s", mode: "une fois",      texte: "Encaisse un coup et se recroqueville une fraction de seconde." },
-      { f: "death",        nom: "Mort",                duree: "3 s",   mode: "tient la pose", fx: "poussière, fumée", texte: "Vacille, s'effondre sur le flanc et lâche un dernier souffle." },
-      { f: "sleep",        nom: "Sommeil",             duree: "6 s",   mode: "boucle",        fx: "Z, fumée",         texte: "Enroulé sur lui-même, respiration profonde et un soupir de fumée." }
+      { f: "breath",       nom: "Fire breath",      duree: "3.2 s", mode: "once",       fx: "fire, smoke",       texte: "Rears up, breathes in, then spits a jet of flames before closing its jaws." },
+      { f: "fly",          nom: "Flight",           duree: "3.4 s", mode: "loop",       texte: "Big wing beats; the body rises and falls with the wings." },
+      { f: "roar",         nom: "Roar",             duree: "2.6 s", mode: "once",       fx: "smoke",             texte: "Spreads its wings, raises its head and roars with its jaws wide open." },
+      { f: "idle",         nom: "Idle",             duree: "8 s",   mode: "loop",       fx: "smoke",             texte: "Slow breathing, the tail sways, two little puffs of smoke from the nostrils." },
+      { f: "walk",         nom: "Walk",             duree: "2.4 s", mode: "loop",       texte: "Heavy four-legged walk, the head balancing each step." },
+      { f: "run",          nom: "Run",              duree: "0.8 s", mode: "loop",       texte: "Fast gallop, wings folded against the body." },
+      { f: "takeoff",      nom: "Takeoff",          duree: "2.4 s", mode: "once",       fx: "dust",              texte: "Crouches, unfolds its wings and launches off the ground." },
+      { f: "hover",        nom: "Hover",            duree: "2.4 s", mode: "loop",       texte: "Stays in the air without moving forward, with shorter wing beats." },
+      { f: "glide",        nom: "Glide",            duree: "4 s",   mode: "loop",       texte: "Wings stretched out, it glides and banks gently." },
+      { f: "land",         nom: "Landing",          duree: "2 s",   mode: "once",       fx: "dust",              texte: "Brakes with its wings, touches down and absorbs the impact." },
+      { f: "bite",         nom: "Bite",             duree: "1.3 s", mode: "once",       texte: "Pulls its head back, then snaps forward." },
+      { f: "tail_swipe",   nom: "Tail swipe",       duree: "1.6 s", mode: "once",       texte: "Turns and sweeps the ground with its tail." },
+      { f: "fly_bite",     nom: "Flying bite",      duree: "1.7 s", mode: "once",       texte: "In mid-flight, dives at its target and bites." },
+      { f: "idle_sniff",   nom: "Sniff",            duree: "4 s",   mode: "once",       fx: "smoke",             texte: "Lowers its head, sniffs the ground and snorts." },
+      { f: "idle_stretch", nom: "Stretch",          duree: "2.6 s", mode: "once",       texte: "Stretches and yawns, wings wide open." },
+      { f: "turn_left",    nom: "Turn left",        duree: "2 s",   mode: "loop",       texte: "Tight turn on the spot, to the left." },
+      { f: "turn_right",   nom: "Turn right",       duree: "2 s",   mode: "loop",       texte: "Tight turn on the spot, to the right." },
+      { f: "hurt",         nom: "Hurt",             duree: "0.7 s", mode: "once",       texte: "Takes a hit and flinches for a split second." },
+      { f: "death",        nom: "Death",            duree: "3 s",   mode: "holds pose", fx: "dust, smoke",       texte: "Staggers, collapses on its side and lets out a last breath." },
+      { f: "sleep",        nom: "Sleep",            duree: "6 s",   mode: "loop",       fx: "Z, smoke",          texte: "Curled up, deep breathing and a sigh of smoke." }
     ],
     modele3d: "dragon.gltf.json",
     zoom3d: .55,
-    texture: { img: "img/texture.png", texte: "Une texture de 512×1024 pixels (32 pixels par bloc), plus proche du style Minecraft, avec un calque lumineux à part pour faire briller les yeux dans le noir." },
+    texture: { img: "img/texture.png", texte: "A 512×1024 texture (32 pixels per block), closer to the Minecraft style, with a separate emissive layer so the eyes glow in the dark." },
     notes: [
-      ["Prêt pour GeckoLib", "Livré avec le modèle, les 21 clips, la texture et une notice d'intégration : quel clip jouer selon l'état du dragon (au sol, en l'air, en attaque)."],
-      ["Points d'ancrage", "Des repères sur la gueule, les naseaux, le ventre et le dos servent au feu, à la fumée, à la poussière et à la place du cavalier."],
-      ["Particules calées sur l'action", "Feu de 1 à 2,45 s du souffle, poussière au décollage et à l'atterrissage, Z pendant le sommeil."],
-      ["Gueule additive", "Un clip à part ouvre la gueule par-dessus n'importe quelle autre animation."]
+      ["Ready for GeckoLib", "Delivered with the model, the 21 clips, the texture and an integration guide: which clip to play depending on the dragon's state (on the ground, in the air, attacking)."],
+      ["Locators", "Markers on the mouth, nostrils, belly and back are used for fire, smoke, dust and the rider's seat."],
+      ["Particles synced with the action", "Fire from 1 to 2.45 s of the breath, dust on takeoff and landing, Z while sleeping."],
+      ["Additive jaw", "A separate clip opens the jaws on top of any other animation."]
     ]
   },
   {
     id: "petit-chat",
-    titre: "Petit chat",
-    resume: "Un chaton tigré en cubes, pensé comme compagnon d'un personnage : il dort, donne la patte, joue et grimpe sur l'épaule de son maître.",
+    titre: "Pet kitten",
+    resume: "A blocky tabby kitten, designed as a character's companion: it sleeps, gives its paw, plays and climbs onto its owner's shoulder.",
     dossier: "lots/petit-chat/",
     couverture: { video: "v/donne_patte.mp4", image: "img/p_donne_patte.jpg" },
-    vitrine: { video: "v/saut_joie.mp4", image: "img/p_saut_joie.jpg", legende: "Sur le fond commun" },
-    tags: ["Compagnon", "Bedrock", "Particules"],
-    chiffres: [["15", "cubes"], ["64×32", "texture"], ["13", "animations"], ["3", "particules"]],
+    vitrine: { video: "v/saut_joie.mp4", image: "img/p_saut_joie.jpg", legende: "On the shared backdrop" },
+    tags: ["Pet", "Bedrock", "Particles"],
+    chiffres: [["15", "cubes"], ["64×32", "texture"], ["13", "animations"], ["3", "particles"]],
     animations: [
-      { f: "donne_patte",   nom: "Donner la patte",       duree: "3 s",   mode: "une fois",      fx: "cœurs",            texte: "Se prépare, tend la patte à côté de la joue et la tient." },
-      { f: "monter_epaule", nom: "Monter sur l'épaule",   duree: "3,3 s", mode: "tient la pose", fx: "poussière, cœurs", texte: "Se ramasse, saute et s'installe sur l'épaule d'un personnage." },
-      { f: "idle",          nom: "Repos",                 duree: "2 s",   mode: "boucle",        texte: "Respiration, oreilles qui bougent, queue en vague." },
-      { f: "marche",        nom: "Marche",                duree: "0,8 s", mode: "boucle",        texte: "Cycle de marche, pattes avant et arrière en opposition." },
-      { f: "saut_joie",     nom: "Saut de joie",          duree: "1,8 s", mode: "une fois",      fx: "poussière, cœurs", texte: "Petit bond sur place, tout content." },
-      { f: "assis",         nom: "Assis",                 duree: "3 s",   mode: "boucle",        texte: "S'assoit sur l'arrière-train, la queue bat doucement." },
-      { f: "coucher",       nom: "Se coucher",            duree: "2 s",   mode: "tient la pose", texte: "Passe du repos à la position couchée." },
-      { f: "dodo",          nom: "Dodo",                  duree: "4 s",   mode: "boucle",        fx: "Z",                texte: "Couché, yeux fermés, respiration lente." },
-      { f: "toilette",      nom: "Toilette",              duree: "2 s",   mode: "boucle",        texte: "Se lèche la patte avant." },
-      { f: "etirement",     nom: "Étirement",             duree: "2,8 s", mode: "une fois",      texte: "Grand étirement, puis retour au repos." },
-      { f: "joue_pattes",   nom: "Jouer",                 duree: "1,6 s", mode: "boucle",        texte: "Tape dans le vide avec les pattes avant." },
-      { f: "bondir",        nom: "Bondir",                duree: "2,6 s", mode: "une fois",      fx: "poussière",        texte: "Se ramasse, bondit en avant et se réceptionne." },
-      { f: "epaule_idle",   nom: "Repos sur l'épaule",    duree: "3 s",   mode: "boucle",        texte: "Installé sur l'épaule, respire, la queue en vague." }
+      { f: "donne_patte",   nom: "Give paw",            duree: "3 s",   mode: "once",       fx: "hearts",        texte: "Gets ready, holds its paw up next to its cheek and keeps it there." },
+      { f: "monter_epaule", nom: "Climb onto shoulder", duree: "3.3 s", mode: "holds pose", fx: "dust, hearts",  texte: "Crouches, jumps and settles on a character's shoulder." },
+      { f: "idle",          nom: "Idle",                duree: "2 s",   mode: "loop",       texte: "Breathing, twitching ears, wavy tail." },
+      { f: "marche",        nom: "Walk",                duree: "0.8 s", mode: "loop",       texte: "Walk cycle, front and back legs in opposition." },
+      { f: "saut_joie",     nom: "Happy jump",          duree: "1.8 s", mode: "once",       fx: "dust, hearts",  texte: "A little hop on the spot, all happy." },
+      { f: "assis",         nom: "Sit",                 duree: "3 s",   mode: "loop",       texte: "Sits on its hindquarters, the tail gently swaying." },
+      { f: "coucher",       nom: "Lie down",            duree: "2 s",   mode: "holds pose", texte: "Goes from idle to lying down." },
+      { f: "dodo",          nom: "Sleep",               duree: "4 s",   mode: "loop",       fx: "Z",             texte: "Lying down, eyes closed, slow breathing." },
+      { f: "toilette",      nom: "Grooming",            duree: "2 s",   mode: "loop",       texte: "Licks its front paw." },
+      { f: "etirement",     nom: "Stretch",             duree: "2.8 s", mode: "once",       texte: "A big stretch, then back to idle." },
+      { f: "joue_pattes",   nom: "Play",                duree: "1.6 s", mode: "loop",       texte: "Swats the air with its front paws." },
+      { f: "bondir",        nom: "Pounce",              duree: "2.6 s", mode: "once",       fx: "dust",          texte: "Crouches, leaps forward and lands." },
+      { f: "epaule_idle",   nom: "Shoulder idle",       duree: "3 s",   mode: "loop",       texte: "Settled on the shoulder, breathing, tail swaying." }
     ],
     etapes: {
-      titre: "Donner la patte, pose par pose",
-      texte: "On prépare le geste, on le fait, on le tient le temps qu'il se lise, puis on revient. Les cœurs sont calés sur la tenue.",
+      titre: "Give paw, pose by pose",
+      texte: "Prepare the move, perform it, hold it long enough to read, then come back. The hearts are synced with the hold.",
       duree: 3,
       poses: [
-        { img: "img/pose_1.jpg", t: 0,   nom: "Repos" },
+        { img: "img/pose_1.jpg", t: 0,   nom: "Rest" },
         { img: "img/pose_2.jpg", t: 0.8, nom: "Anticipation" },
         { img: "img/pose_3.jpg", t: 1.0, nom: "Action" },
-        { img: "img/pose_4.jpg", t: 1.4, nom: "Tenue" },
-        { img: "img/pose_5.jpg", t: 2.4, nom: "Retour" }
+        { img: "img/pose_4.jpg", t: 1.4, nom: "Hold" },
+        { img: "img/pose_5.jpg", t: 2.4, nom: "Return" }
       ]
     },
-    // Modèle 3D exporté de Blockbench (Fichier > Exporter > glTF, en .gltf renommé en .gltf.json) : il s'affiche dans la visionneuse.
+    // 3D model exported from Blockbench (File > Export > glTF, as .gltf renamed to .gltf.json): it shows up in the 3D viewer.
     modele3d: "chat.gltf.json",
     inspiration: {
       img: "img/inspiration.jpg",
       legende: "Chip Adopted a PET in Minecraft",
-      texte: "Le chaton tigré aux grands yeux bleus de cette vidéo a servi de point de départ : même pelage gris rayé, mêmes yeux bleus, même allure de petit compagnon. Je l'ai retranscrit en cubes, au format du jeu.",
+      texte: "The blue-eyed tabby kitten from this video was the starting point: same grey striped fur, same blue eyes, same little-companion look. I translated it into cubes, in the game's format.",
       source: "Milo and Chip (YouTube)",
       lien: "https://www.youtube.com/results?search_query=Milo+and+Chip+Chip+Adopted+a+PET+in+Minecraft"
     },
-    texture: { img: "img/texture.png", texte: "Une seule texture de 64×32 pixels en Box UV. Les paupières sont des cubes cachés dans la tête qui ressortent pour fermer les yeux." },
+    texture: { img: "img/texture.png", texte: "A single 64×32 texture in Box UV. The eyelids are cubes hidden inside the head that slide out to close the eyes." },
     notes: [
-      ["Racine fixe", "Tout déplacement passe par un os « deplacement », pour laisser le jeu gérer la position de l'entité."],
-      ["Anticipation et dépassement", "Le chat se ramasse avant chaque saut et dépasse un peu sa pose d'arrivée."],
-      ["Queue en Molang", "Une onde sinusoïdale, avec le bout décalé dans le temps."],
-      ["Particules calées", "Poussière au décollage et à l'atterrissage, cœurs à la tenue, Z pendant le sommeil."]
+      ["Fixed root", "All movement goes through a \"deplacement\" (movement) bone, so the game keeps control of the entity's position."],
+      ["Anticipation and overshoot", "The kitten crouches before each jump and slightly overshoots its landing pose."],
+      ["Molang tail", "A sine wave, with the tip offset in time."],
+      ["Synced particles", "Dust on takeoff and landing, hearts during the hold, Z while sleeping."]
     ]
   },
   {
     id: "cobblemon",
-    titre: "Attaques Cobblemon",
-    resume: "Des attaques signature de Pokémon légendaires et iconiques pour le mod Cobblemon, avec des animations et des particules faites pour le jeu. Chacune frappe un Psykokwak sur la plage Koltilasko.",
+    titre: "Cobblemon attacks",
+    resume: "Signature moves of legendary and iconic Pokémon for the Cobblemon mod, with animations and particles made for the game. Each one hits a Psyduck on the Koltilasko beach. A personal fan showcase: I don't sell Pokémon or Cobblemon content.",
     dossier: "lots/cobblemon/",
     couverture: { video: "v/lame_pangeenne.mp4", image: "img/p_lame_pangeenne.jpg" },
-    vitrine: { video: "v/lame_pangeenne.mp4", image: "img/p_lame_pangeenne.jpg", legende: "Lame Pangéenne contre Psykokwak" },
-    tags: ["Cobblemon", "Attaques", "Particules"],
-    chiffres: [["6", "Pokémon"], ["10", "animations"], ["4", "formes de Deoxys"]],
+    vitrine: { video: "v/lame_pangeenne.mp4", image: "img/p_lame_pangeenne.jpg", legende: "Precipice Blades vs Psyduck" },
+    tags: ["Cobblemon", "Attacks", "Particles"],
+    chiffres: [["6", "Pokémon"], ["10", "animations"], ["4", "Deoxys forms"]],
     animations: [
-      { f: "lame_pangeenne",        nom: "Groudon · Lame Pangéenne",        duree: "4 s",   mode: "une fois", fx: "lames de roche, lave, poussière", texte: "Groudon frappe le sol : une ligne de lames de roche jaillit jusqu'à Psykokwak et explose sous lui." },
-      { f: "spatio_rift",           nom: "Palkia · Spatio-Rift",            duree: "3,5 s", mode: "une fois", fx: "arcs d'espace, déchirure",        texte: "Palkia bondit, arme son bras et tranche l'espace : une déchirure s'ouvre sur Psykokwak." },
-      { f: "fournaise_gmax",        nom: "Dracaufeu Gigamax · Fournaise G-Max", duree: "5,4 s", mode: "une fois", fx: "flammes, fumée, tourbillon de feu", texte: "Le Dracaufeu géant crache un torrent de flammes puis enferme Psykokwak dans un tourbillon de feu." },
-      { f: "pikachute",             nom: "Pikachu · Pikachute Foudroyante", duree: "4,3 s", mode: "une fois", fx: "éclairs, étincelles, fumée",       texte: "Pikachu se charge d'électricité, bondit dans le ciel et s'abat sur Psykokwak dans un éclair géant." },
-      { f: "revenant", groupe: "giratina", forme: "Alternative",              nom: "Giratina Alternatif · Revenant",             duree: "7 s",   mode: "deux temps", fx: "ombre, fumée, déchirure",       texte: "Giratina plonge dans son ombre et disparaît, puis ressurgit sous Psykokwak pour frapper." },
-      { f: "revenant_originelle", groupe: "giratina", forme: "Originelle",   nom: "Giratina Originel · Revenant",    duree: "7 s",   mode: "deux temps", fx: "ombre, déchirure",              texte: "La même attaque pour la forme Originelle, qui se déplace en volant." },
-      { f: "psycho_boost", groupe: "deoxys", forme: "Normale",          nom: "Deoxys · Psycho-Boost",           duree: "3,2 s", mode: "une fois", fx: "orbe psychique, éclats",          texte: "Deoxys concentre son énergie dans une orbe et la projette sur Psykokwak." },
-      { f: "psycho_boost_attaque", groupe: "deoxys", forme: "Attaque",  nom: "Deoxys Attaque · Psycho-Boost",   duree: "3,2 s", mode: "une fois", fx: "orbe psychique, éclats",          texte: "La version de la forme Attaque, avec sa posture propre." },
-      { f: "psycho_boost_defense", groupe: "deoxys", forme: "Défense",  nom: "Deoxys Défense · Psycho-Boost",   duree: "3,2 s", mode: "une fois", fx: "orbe psychique, éclats",          texte: "La version de la forme Défense, plus massive." },
-      { f: "psycho_boost_vitesse", groupe: "deoxys", forme: "Vitesse",  nom: "Deoxys Vitesse · Psycho-Boost",   duree: "3,2 s", mode: "une fois", fx: "orbe psychique, éclats",          texte: "La version de la forme Vitesse, plus fine et plus vive." }
+      { f: "lame_pangeenne",        nom: "Groudon · Precipice Blades",            duree: "4 s",   mode: "once", fx: "rock blades, lava, dust",       texte: "Groudon strikes the ground: a line of rock blades bursts out up to Psyduck and erupts under it." },
+      { f: "spatio_rift",           nom: "Palkia · Spacial Rend",                 duree: "3.5 s", mode: "once", fx: "space arcs, rift",              texte: "Palkia leaps, draws back its arm and slices through space: a rift opens on Psyduck." },
+      { f: "fournaise_gmax",        nom: "Gigantamax Charizard · G-Max Wildfire", duree: "5.4 s", mode: "once", fx: "flames, smoke, fire vortex",    texte: "The giant Charizard breathes a torrent of flames, then traps Psyduck in a fire vortex." },
+      { f: "pikachute",             nom: "Pikachu · Catastropika",                duree: "4.3 s", mode: "once", fx: "lightning, sparks, smoke",      texte: "Pikachu charges up with electricity, leaps into the sky and crashes down on Psyduck in a giant lightning bolt." },
+      { f: "revenant", groupe: "giratina", forme: "Altered",               nom: "Altered Giratina · Shadow Force",   duree: "7 s",   mode: "two-part", fx: "shadow, smoke, rift", texte: "Giratina dives into its shadow and vanishes, then bursts out under Psyduck to strike." },
+      { f: "revenant_originelle", groupe: "giratina", forme: "Origin",     nom: "Origin Giratina · Shadow Force",    duree: "7 s",   mode: "two-part", fx: "shadow, rift",        texte: "The same move for the Origin Forme, which moves by flying." },
+      { f: "psycho_boost", groupe: "deoxys", forme: "Normal",              nom: "Deoxys · Psycho Boost",             duree: "3.2 s", mode: "once", fx: "psychic orb, shards",           texte: "Deoxys focuses its energy into an orb and hurls it at Psyduck." },
+      { f: "psycho_boost_attaque", groupe: "deoxys", forme: "Attack",      nom: "Attack Deoxys · Psycho Boost",      duree: "3.2 s", mode: "once", fx: "psychic orb, shards",           texte: "The Attack Forme version, with its own stance." },
+      { f: "psycho_boost_defense", groupe: "deoxys", forme: "Defense",     nom: "Defense Deoxys · Psycho Boost",     duree: "3.2 s", mode: "once", fx: "psychic orb, shards",           texte: "The Defense Forme version, bulkier." },
+      { f: "psycho_boost_vitesse", groupe: "deoxys", forme: "Speed",       nom: "Speed Deoxys · Psycho Boost",       duree: "3.2 s", mode: "once", fx: "psychic orb, shards",           texte: "The Speed Forme version, slimmer and snappier." }
     ],
     inspiration: {
       img: "img/inspiration.jpg",
       ratio: "5/3",
-      alt: "Primo-Groudon lance Lame Pangéenne : des pics de roche jaillissent de la lave autour de lui",
-      legende: "Lame Pangéenne de Primo-Groudon",
-      texte: "Je suis fan des jeux Pokémon. Pour ces attaques, je prends un peu de l’anime, un peu des jeux, comme cette Lame Pangéenne où les pics de roche jaillissent de la lave, un peu des animations faites par les fans, et j’y ajoute ma propre réflexion pour que chaque coup se lise bien en cubes, dans Minecraft.",
-      source: "Pokémon Rubis Oméga et Saphir Alpha (Nintendo 3DS)"
+      alt: "Primal Groudon uses Precipice Blades: rock spikes burst out of the lava around it",
+      legende: "Primal Groudon's Precipice Blades",
+      texte: "I'm a fan of the Pokémon games. For these moves, I take a bit from the anime, a bit from the games, like this Precipice Blades where the rock spikes burst out of the lava, a bit from fan-made animations, and I add my own thinking so that every hit reads well in cubes, in Minecraft.",
+      source: "Pokémon Omega Ruby and Alpha Sapphire (Nintendo 3DS)"
     },
     notes: [
-      ["Fait pour le jeu", "Chaque attaque est une animation Bedrock du modèle Cobblemon, avec ses propres effets de particules."],
-      ["Un adversaire commun", "Psykokwak, le modèle officiel de Cobblemon, remplace la cible d'entraînement : il encaisse le coup et recule."],
-      ["Même décor", "Toutes les attaques sont rendues sur le fond plage Koltilasko, comme le reste du portfolio."]
+      ["Made for the game", "Each attack is a Bedrock animation of the Cobblemon model, with its own particle effects."],
+      ["A shared opponent", "Psyduck, the official Cobblemon model, replaces the training dummy: it takes the hit and recoils."],
+      ["Same backdrop", "Every attack is rendered on the Koltilasko beach backdrop, like the rest of the portfolio."],
+      ["Fan showcase", "Pokémon and Cobblemon belong to their owners (Nintendo, Game Freak, Creatures, The Pokémon Company). This set is a non-commercial showcase of my animation work."]
     ]
   }
 ];
