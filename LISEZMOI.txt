@@ -1,0 +1,27 @@
+ATELIER BLOCKBENCH : petit site portfolio au style Minecraft
+
+Fichiers
+  index.html   la page (style et fonctionnement), pas besoin d'y toucher
+  projets.js   ton nom, ta présentation, tes contacts et la liste des lots
+  lots/        un dossier par lot, avec ses vidéos (v/) et ses images (img/)
+
+Ajouter un lot
+  1. Crée lots/<id>/v/ et lots/<id>/img/
+  2. Mets une vidéo MP4 par animation dans v/ (ex. v/attaque.mp4)
+     et son image de couverture dans img/ (ex. img/p_attaque.jpg)
+  3. Dans projets.js, copie le bloc du petit chat et change l'id, les textes
+     et la liste "animations" (f = nom du fichier sans extension).
+  4. Ouvre index.html#<id> pour voir le lot.
+
+Mettre le site en ligne gratuitement
+  - GitHub Pages : dépose le dossier dans un dépôt, puis Settings > Pages.
+  - Netlify Drop (app.netlify.com/drop) : glisse le dossier entier.
+  Ouvrir index.html en double-clic peut bloquer projets.js : passe par l'un des deux.
+
+Fond commun « Koltilasko »
+  fond_koltilasko.jpg est le décor partagé par toutes les animations : plage, mer, montagnes,
+  le titre en blocs et ton personnage à droite. La zone de sable au centre-gauche est la « scène »
+  où se place le modèle animé.
+  Pour qu'une nouvelle animation colle au décor, on la rend dans Blockbench avec un fond transparent
+  et la même caméra (champ de vision 38°, image 1280×720), puis on l'incruste sur le fond
+  avec une petite ombre sous les pieds.
