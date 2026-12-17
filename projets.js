@@ -157,14 +157,14 @@ window.LOTS = [
   {
     id: "cobblemon",
     titre: "Cobblemon attacks",
-    resume: "Signature moves of legendary and iconic Pokémon for the Cobblemon mod, with animations and particles made for the game. Each one hits a Psyduck on the Koltilasko beach. A personal fan showcase: I don't sell Pokémon or Cobblemon content.",
+    resume: "Signature moves of legendary and iconic Pokémon for the Cobblemon mod, with animations and particles made for the game. Most of them hit a Psyduck on the Koltilasko beach. A personal fan showcase: I don't sell Pokémon or Cobblemon content.",
     dossier: "lots/cobblemon/",
     couverture: { video: "v/lame_pangeenne.mp4", image: "img/p_lame_pangeenne.jpg" },
-    vitrine: { video: "v/lame_pangeenne.mp4", image: "img/p_lame_pangeenne.jpg", legende: "Precipice Blades vs Psyduck" },
+    vitrine: { video: "v/lame_pangeenne.mp4", image: "img/p_lame_pangeenne.jpg", legende: "Groudon · Precipice Blades" },
     tags: ["Cobblemon", "Attacks", "Particles"],
     chiffres: [["6", "Pokémon"], ["10", "animations"], ["4", "Deoxys forms"]],
     animations: [
-      { f: "lame_pangeenne",        nom: "Groudon · Precipice Blades",            duree: "4 s",   mode: "once", fx: "rock blades, lava, dust",       texte: "Groudon strikes the ground: a line of rock blades bursts out up to Psyduck and erupts under it." },
+      { f: "lame_pangeenne",        nom: "Groudon · Precipice Blades",            duree: "3.8 s", mode: "once", fx: "rock blades, lava cracks, embers, dust", texte: "Groudon rears up roaring and stomps: lava cracks run forward and three waves of rock blades burst out of the ground, up to a giant blade at the target." },
       { f: "spatio_rift",           nom: "Palkia · Spacial Rend",                 duree: "3.5 s", mode: "once", fx: "space arcs, rift",              texte: "Palkia leaps, draws back its arm and slices through space: a rift opens on Psyduck." },
       { f: "fournaise_gmax",        nom: "Gigantamax Charizard · G-Max Wildfire", duree: "5.4 s", mode: "once", fx: "flames, smoke, fire vortex",    texte: "The giant Charizard breathes a torrent of flames, then traps Psyduck in a fire vortex." },
       { f: "pikachute",             nom: "Pikachu · Catastropika",                duree: "4.3 s", mode: "once", fx: "lightning, sparks, smoke",      texte: "Pikachu charges up with electricity, leaps into the sky and crashes down on Psyduck in a giant lightning bolt." },
