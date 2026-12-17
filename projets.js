@@ -26,18 +26,52 @@ window.SITE = {
 
 window.LOTS = [
   {
+    id: "golem",
+    titre: "Lava golem",
+    resume: "A huge golem of dark crystal with a burning core, ready for a Java mod (GeckoLib): it walks on its fists, slams the ground, swipes, roars a jet of fire, falls asleep and wakes up again. 14 animations, with lava, fire, embers, dust and smoke.",
+    dossier: "lots/golem/",
+    couverture: { video: "v/roar.mp4", image: "img/p_roar.jpg" },
+    vitrine: { video: "v/attack_slam.mp4", image: "img/p_attack_slam.jpg", legende: "Ground slam" },
+    tags: ["Boss", "GeckoLib", "Fire", "Particles"],
+    chiffres: [["51", "bones"], ["374", "cubes"], ["14", "animations"], ["6", "particles"]],
+    animations: [
+      { f: "roar",         nom: "Fire roar",     duree: "3.2 s", mode: "once",       fx: "fire, embers, smoke", texte: "Rears up, throws its arms open and roars a jet of fire from 1 to 2.3 s." },
+      { f: "attack_slam",  nom: "Ground slam",   duree: "2.4 s", mode: "once",       fx: "dust, fire, embers",  texte: "Raises both fists and smashes the ground: impact at 1 s, with dust and fire under the hands." },
+      { f: "attack_swipe", nom: "Swipe",         duree: "1.6 s", mode: "once",       fx: "fire, embers",        texte: "Winds up and sweeps its right arm, hitting around 0.7 s." },
+      { f: "idle",         nom: "Idle",          duree: "6 s",   mode: "loop",       fx: "embers, lava drips",  texte: "Slow breathing, the head looking around, embers rising from the core and lava dripping from the wrists." },
+      { f: "look_around",  nom: "Look around",   duree: "4 s",   mode: "once",       fx: "embers, fire",        texte: "An idle variant: looks left and right, then grunts with a puff of fire." },
+      { f: "walk",         nom: "Walk",          duree: "1.9 s", mode: "loop",       fx: "dust, embers",        texte: "Heavy walk leaning on its fists, dust at each hand step." },
+      { f: "run",          nom: "Run",           duree: "1 s",   mode: "loop",       fx: "dust, embers",        texte: "Charges forward on all fours." },
+      { f: "awaken",       nom: "Awaken",        duree: "3.4 s", mode: "once",       fx: "fire, embers, dust",  texte: "The core lights up again, it pushes on its fists and straightens up. Plays after the sleep." },
+      { f: "sleep",        nom: "Sleep",         duree: "6 s",   mode: "loop",       fx: "smoke, lava drips",   texte: "Hunched over, the fire burning low, a wisp of smoke." },
+      { f: "turn_left",    nom: "Turn left",     duree: "2.4 s", mode: "loop",       fx: "embers",              texte: "Heavy turn on the spot, to the left." },
+      { f: "turn_right",   nom: "Turn right",    duree: "2.4 s", mode: "loop",       fx: "embers",              texte: "Heavy turn on the spot, to the right." },
+      { f: "hurt",         nom: "Hurt",          duree: "0.7 s", mode: "once",       fx: "fire, embers",        texte: "Takes a hit and its core flares up." },
+      { f: "death",        nom: "Death",         duree: "3.6 s", mode: "holds pose", fx: "fire, dust, smoke",   texte: "The core flares, it collapses forward at 1.8 s and its fire dies out in smoke." }
+    ],
+    modele3d: "golem.gltf.json",
+    zoom3d: .9,
+    texture: { img: "img/texture.png", texte: "A 512×256 texture (16 pixels per block), also delivered at 32 and 64 pixels per block. A separate glow mask makes the lava veins, the core and the flames shine in the dark." },
+    notes: [
+      ["Living fire", "The flame on its back is seven crossed planes, each one animated on its own; its scale sets the fire's strength (low while sleeping, roaring during the attacks)."],
+      ["Particles synced with the action", "52 particle keys: embers from the core, dust on each hand step and on the slam, a jet of fire during the roar, lava drips from the wrists."],
+      ["Ready for GeckoLib", "Delivered with the model, the clips, the texture in three resolutions, the glow mask and an integration guide (which clip to play in which state)."],
+      ["Additive jaw", "A separate clip opens the jaw on top of the walk or the idle."]
+    ]
+  },
+  {
     id: "dragon",
     titre: "Red dragon",
-    resume: "A large blocky red dragon, ready for a Java mod (GeckoLib): it walks, runs, takes off, flies, glides, bites, sweeps its tail, breathes fire and falls asleep. 20 animations, with their particle effects.",
+    resume: "A large blocky red dragon, ready for a Java mod (GeckoLib): it walks, runs, takes off, flies, glides, bites, sweeps its tail, breathes fire and falls asleep. 21 animations, with their particle effects, and wing membranes that stay stretched between the fingers.",
     dossier: "lots/dragon/",
     couverture: { video: "v/breath.mp4", image: "img/p_breath.jpg" },
     vitrine: { video: "v/fly.mp4", image: "img/p_fly.jpg", legende: "Flapping flight" },
     tags: ["Creature", "GeckoLib", "Flight", "Particles"],
-    chiffres: [["75", "bones"], ["439", "cubes"], ["20", "animations"], ["4", "particles"]],
+    chiffres: [["111", "bones"], ["443", "cubes"], ["21", "animations"], ["5", "particles"]],
     animations: [
-      { f: "breath",       nom: "Fire breath",      duree: "3.2 s", mode: "once",       fx: "fire, smoke",       texte: "Rears up, breathes in, then spits a jet of flames before closing its jaws." },
+      { f: "breath",       nom: "Fire breath",      duree: "3.2 s", mode: "once",       fx: "fire, embers, smoke",     texte: "Rears up, breathes in, then spits a jet of flames before closing its jaws." },
       { f: "fly",          nom: "Flight",           duree: "3.4 s", mode: "loop",       texte: "Big wing beats; the body rises and falls with the wings." },
-      { f: "roar",         nom: "Roar",             duree: "2.6 s", mode: "once",       fx: "smoke",             texte: "Spreads its wings, raises its head and roars with its jaws wide open." },
+      { f: "roar",         nom: "Roar",             duree: "2.6 s", mode: "once",       fx: "embers, smoke",           texte: "Spreads its wings, raises its head and roars with its jaws wide open." },
       { f: "idle",         nom: "Idle",             duree: "8 s",   mode: "loop",       fx: "smoke",             texte: "Slow breathing, the tail sways, two little puffs of smoke from the nostrils." },
       { f: "walk",         nom: "Walk",             duree: "2.4 s", mode: "loop",       texte: "Heavy four-legged walk, the head balancing each step." },
       { f: "run",          nom: "Run",              duree: "0.8 s", mode: "loop",       texte: "Fast gallop, wings folded against the body." },
@@ -58,11 +92,12 @@ window.LOTS = [
     ],
     modele3d: "dragon.gltf.json",
     zoom3d: .55,
-    texture: { img: "img/texture.png", texte: "A 512×1024 texture (32 pixels per block), closer to the Minecraft style, with a separate emissive layer so the eyes glow in the dark." },
+    texture: { img: "img/texture.png", texte: "A 256×512 texture (16 pixels per block, the vanilla Minecraft density), with a separate glow mask so the eyes shine in the dark." },
     notes: [
+      ["Stretched wing membranes", "Each wing has seven membrane pieces, each stretched between two bones and recomputed on every frame, so the skin stays attached to the fingers even when the wing half folds."],
       ["Ready for GeckoLib", "Delivered with the model, the 21 clips, the texture and an integration guide: which clip to play depending on the dragon's state (on the ground, in the air, attacking)."],
       ["Locators", "Markers on the mouth, nostrils, belly and back are used for fire, smoke, dust and the rider's seat."],
-      ["Particles synced with the action", "Fire from 1 to 2.45 s of the breath, dust on takeoff and landing, Z while sleeping."],
+      ["Particles synced with the action", "Fire and embers from 1 to 2.5 s of the breath, smoke from the nostrils, dust on takeoff, landing and death, Z while sleeping."],
       ["Additive jaw", "A separate clip opens the jaws on top of any other animation."]
     ]
   },
