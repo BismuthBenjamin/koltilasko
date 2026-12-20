@@ -241,6 +241,7 @@
         <section class="carnet" id="journal-de-bord" aria-labelledby="jdb-t">
           <img class="grav g-dragon2" src="img/dragon-gravure.png" alt="" aria-hidden="true">
           <h2 id="jdb-t" class="carnet-t">Journal de bord</h2>
+          ${years.length ? "" : `<ul><li><span>rien pour l'instant… les premières pages arrivent.</span></li></ul>`}
           ${years.map(y => `<p class="carnet-y"><span>${esc(y)}</span></p><ul>${log.filter(l => String(l.date).startsWith(y)).map(l => `
             <li class="${l.futur ? "futur" : ""}"><span class="cd">${esc(dateShort(l.date))}</span>
               ${l.slug ? `<a href="article.html#${esc(l.slug)}">${esc(l.t)}</a>` : `<span>${esc(l.t)} <em>(bientôt)</em></span>`}</li>`).join("")}</ul>`).join("")}
@@ -297,7 +298,7 @@
       <div class="jhead">
         ${win("vague.png", `<img src="img/vague-pixel.png" alt="La Grande Vague d'Hokusai, retravaillée en pixels" class="px">`, "jwin")}
         <div class="jhead-t"><p class="kicker">le carnet de</p><h1>${esc(S.pseudo)}</h1>
-          ${label ? `<p class="filter">${esc(label)} · <a href="blog.html" id="clear">tout afficher</a></p>` : `<p class="filter">${POSTS.length} articles</p>`}</div>
+          ${label ? `<p class="filter">${esc(label)} · <a href="blog.html" id="clear">tout afficher</a></p>` : `<p class="filter">${POSTS.length} article${POSTS.length > 1 ? "s" : ""}</p>`}</div>
       </div>
       <div class="grid">
       <aside class="col-l">${blogSide(h === "archives" ? "" : h)}</aside>
@@ -313,7 +314,7 @@
                 <p class="efoot"><a href="article.html#${esc(p.slug)}">» Lire la suite</a><a href="article.html#${esc(p.slug)}" class="ccnt" data-slug="${esc(p.slug)}">${comCount(p)} commentaire(s)</a></p>
               </div>
             </div>
-          </article>`).join("") : `<section class="box"><p class="empty">aucun article ne correspond… essaie un autre mot.</p></section>`}
+          </article>`).join("") : `<section class="box"><p class="empty">${POSTS.length ? "aucun article ne correspond… essaie un autre mot." : "pas encore d'article : le carnet s'ouvre bientôt ✿"}</p></section>`}
       </main>
       </div>`;
     const c = document.getElementById("clear");
